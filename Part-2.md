@@ -52,4 +52,4 @@ The important part here is that the growth is not linear.
 * ...
 * 42-word combo: 5.77475764078049e+32
 
-The moral of the story here is that these things grow rapidly, and if you tried to 
+The moral of the story here is that these things grow rapidly, and if you tried to actually get all (6/5) * (6^42 - 1) combinations assembled, you're likely still waiting for them.
