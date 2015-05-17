@@ -25,15 +25,25 @@ So, using this formation we have
 
 55986 names.
 
-To actually fill a 256-char database column, you'd have to get into the business of including names like "Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Bob."  
 
-Although we have a small set of initial data, the resulting number of names is HUGE and has the potential to take a LONG time to create.  The longest names we can formulate would be like "Billy" (or "Tommy" or "Ricky"...) 42 times. Unless you do something clever like [memoize](http://en.wikipedia.org/wiki/Memoization) the calculations, you might wind up creating an algorithm that won't finish before the end of your lifetime.  Even then, who knows.
+As for the second part...
+To actually fill a 256-char database column, you'd probably have to add more names to the initial list of 6.  Why might that be?
+
+To restrict the initial list of names to the original 6 and still fill a 256-char column, we get into the business of including names like "Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Bob."
+
+Although we have a small set of initial data, the resulting number of names is HUGE and has the potential to take a LONG time to create.  The longest names we could formulate would be something like
+
+>Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy
+
+(Billy x 42)
+
+Unless you do something clever like [memoize](http://en.wikipedia.org/wiki/Memoization) the calculations, you might wind up creating an algorithm that won't finish before the end of your lifetime.  Even then, who knows.
 
 For an x-word combination of the above 6 names, we have
 
 ![summation](http://www4c.wolframalpha.com/Calculate/MSP/MSP421g7f8h6e543037bg00003e60e890h44fei4g?MSPStoreType=image/gif&s=63&w=122.&h=46.)
 
-Note that the growth is not linear.
+The important part here is that the growth is not linear.  
 
 * 1-word combo: 6^1 = 6
 * 2-word combo: 6^2 + 6^1 = 42 
@@ -44,3 +54,4 @@ Note that the growth is not linear.
 * ...
 * 42-word combo: 5.77475764078049e+32
 
+The moral of the story here is that these things grow rapidly, and if you tried to 
