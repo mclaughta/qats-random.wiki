@@ -35,8 +35,6 @@ Although we have a small set of initial data, the resulting number of names is H
 
 >Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy
 
-(Billy x 42)
-
 Unless you do something clever like [memoize](http://en.wikipedia.org/wiki/Memoization) the calculations, you might wind up creating an algorithm that won't finish before the end of your lifetime.  Even then, who knows.
 
 For an x-word combination of the above 6 names, we have
