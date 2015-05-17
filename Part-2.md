@@ -27,7 +27,7 @@ So, using this formation we have
 
 To actually fill a 256-char database column, you'd have to get into the business of including names like "Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Billy Bob."  
 
-Although we have a small set of initial data, the resulting number of names is HUGE and has the potential to take a LONG time to create.  The longest names we can formulate would be like "Billy" (or "Tommy" or "Ricky"...) 42 times. Unless you do something clever like [memoize](http://en.wikipedia.org/wiki/Memoization) the calculations, you might wind up creating an algorithm that won't finish before the end of your lifetime.
+Although we have a small set of initial data, the resulting number of names is HUGE and has the potential to take a LONG time to create.  The longest names we can formulate would be like "Billy" (or "Tommy" or "Ricky"...) 42 times. Unless you do something clever like [memoize](http://en.wikipedia.org/wiki/Memoization) the calculations, you might wind up creating an algorithm that won't finish before the end of your lifetime.  Even then, who knows.
 
 For an x-word combination of the above 6 names, we have
 
