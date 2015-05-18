@@ -83,9 +83,29 @@ The question I would ask you, then, is what is the difference between the two?
 
 What's the [Big-O](http://en.wikipedia.org/wiki/Big_O_notation) hit you take when you have to check uniqueness?  (Hint: the naive algorithm is O(n^2)).  Can you think of a faster way?  What if we just enforce unique ssns?
 
+As for a method in the unit test, you could probably reduce it down to something like this:
+
 ```groovy
 boolean assertUnique(people){
-    assert people*.ssn.unique().size() == people.size()
-   true
+   // fail if this doesn't work, otherwise
+   assert people*.ssn.unique().size() == people.size()
+   true //if we make it this far, our assertion was ok
 }
+```
+
+then your unit test method would be
+
+```groovy
+void "test something"() {
+		setup:
+// init...		
+
+		when:
+		def people = (1..50000).collect { ... }
+// other stuff...
+		then:
+		assertUnique (people)
+		
+	}
+
 ```
