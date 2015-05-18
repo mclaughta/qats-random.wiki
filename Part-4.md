@@ -2,6 +2,31 @@
 
 First, we need to decide which unit test to use.  You could have created a new unit test using ``grails create-unit-test`` or even ``grails create-integration-test``.  If you used GGTS or ``grails`` on the command line to create your domain objects, then you'll probably have a ``PersonSpec`` or ``PersonIntegrationSpec`` already in your project.  
 
+Having settled upon a unit test to put all this junk, we might wind up with something like
+
+```groovy
+void "test something"() {
+	setup():
+	def random = { lst -> lst[new Random().nextInt(lst.size())] }
+
+	when:
+	def people = (1..50000).collect {
+		def ssn = random(ssns)
+		new Person(
+			firstName: random (firstNames),
+			lastName: random (lastNames),
+			address: random(addresses),
+			ssn: ssn,
+		)
+	}
+	people*.save(failOnError:true)
+
+	then:
+	false //until we have a better assertion
+}
+
+```
+
 # Gotchas
 
 ## save() isn't saving in my unit test!
