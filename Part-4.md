@@ -81,4 +81,11 @@ The question I would ask you, then, is what is the difference between the two?
 
 ## It's taking forever to do this verify unique thing!
 
-What's the [Big-O](http://en.wikipedia.org/wiki/Big_O_notation) hit you take when you have to check uniqueness?  (Hint: the naive algorithm is O(n^2)).  Can you think of a faster way?
+What's the [Big-O](http://en.wikipedia.org/wiki/Big_O_notation) hit you take when you have to check uniqueness?  (Hint: the naive algorithm is O(n^2)).  Can you think of a faster way?  What if we just enforce unique ssns?
+
+```groovy
+boolean assertUnique(people){
+    assert people*.ssn.unique().size() == people.size()
+   true
+}
+```
