@@ -1,1 +1,1 @@
-Welcome to the qats-random wiki!
+This wiki contains basic information on solutions to this homework.
