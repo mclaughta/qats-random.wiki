@@ -27,6 +27,9 @@ void "test something"() {
 
 ```
 
+
+The next piece is to verify uniqueness.  If you attempted to do this in a brute force manner, you probably ran into problems. [It's taking forever to do this verify unique thing!](#It's taking forever to do this verify unique thing!)
+
 # Gotchas
 
 ## save() isn't saving in my unit test!
