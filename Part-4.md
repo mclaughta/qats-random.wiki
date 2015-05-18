@@ -6,7 +6,7 @@ Having settled upon a unit test to put all this junk, we might wind up with some
 
 ```groovy
 void "test something"() {
-	setup():
+	setup:
 	def random = { lst -> lst[new Random().nextInt(lst.size())] }
 
 	when:
