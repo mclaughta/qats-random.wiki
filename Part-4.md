@@ -3,8 +3,30 @@
 First, we need to decide which unit test to use.  You could have created a new unit test using ``grails create-unit-test`` or even ``grails create-integration-test``.  If you used GGTS or ``grails`` on the command line to create your domain objects, then you'll probably have a ``PersonSpec`` or ``PersonIntegrationSpec`` already in your project.  
 
 # Gotchas
-## Not-null property references a transient value
 
+## save() isn't saving in my unit test!
+It's probably a validation thing.  Consider this example:
+
+```
+class Address {
+   String line1,line2,city,state,zip
+}
+
+new Address(
+  line1:'123 Main St', 
+  city:'Omaha', 
+  state:'NE', 
+  zip:'68136'
+).save()
+
+assert Address.findByCity('Omaha').size() > 0 // fails
+```
+Why does this not work?  By default, all fields are non-nullable, so ``line2`` fails validation.  Your options to catch this are check the return value of ``save()``, e.g. ``if(!address.save()) //do stuff`` or tell GORM to throw an exception if validation fails ``address.save(failOnError:true)``.  If ``grails.gorm.failOnError=true`` is set in Config.groovy, then it will occur automatically.  See the docs for [save](https://grails.github.io/grails-doc/latest/ref/Domain%20Classes/save.html).
+
+This will give you some clues as to why your save() isn't working.
+
+
+## Not-null property references a transient value
 It may be the case that you ran into something like this:
 
 > org.springframework.dao.InvalidDataAccessApiUsageException: Not-null property references a transient value - transient instance must be saved before current operation : moo.qats.model.Person.address -> moo.qats.model.Address; nested exception is org.hibernate.TransientPropertyValueException: Not-null property references a transient value - transient instance must be saved before current operation : moo.qats.model.Person.address -> moo.qats.model.Address
